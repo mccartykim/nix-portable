@@ -494,7 +494,11 @@ let
 
     ### check if nix is functional with or without sandbox
     # sandbox-fallback is not reliable: https://github.com/NixOS/nix/issues/4719
-    if [ "\$newNPVersion" == "true" ] || [ "\$lastRuntime" != "\$NP_RUNTIME" ]; then
+    if [ "\$NP_SKIP_BUILD_TEST" == "1" ]; then
+      debug "Skipping build test (NP_SKIP_BUILD_TEST=1)"
+      NP_CONF_SANDBOX=false
+      recreate_nix_conf
+    elif [ "\$newNPVersion" == "true" ] || [ "\$lastRuntime" != "\$NP_RUNTIME" ]; then
       nixBin="\$store${lib.removePrefix "/nix/store" nix}/bin/nix"
       # if [ "\$NP_RUNTIME" == "nix" ]; then
       #   nixBin="nix"
