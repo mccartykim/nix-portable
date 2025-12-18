@@ -134,6 +134,10 @@
           nix-portable-dev = self.packages.${system}.nix-portable.override {
             compression = "zstd -3 -T1";
           };
+          # version with GCC bundled for environments where nix build doesn't work
+          nix-portable-with-gcc = self.packages.${system}.nix-portable.override {
+            extraStorePackages = [ pkgs.gcc pkgs.gnumake pkgs.binutils pkgs.coreutils ];
+          };
           release = pkgs.runCommand "all-nix-portable-release-files" {} ''
             mkdir $out
             cp ${self.packages.x86_64-linux.nix-portable}/bin/nix-portable $out/nix-portable-x86_64

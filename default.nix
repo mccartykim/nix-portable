@@ -22,6 +22,8 @@ with builtins;
   nixStatic ? pkgs.pkgsStatic.nix,
   # hardcode executable to run. Useful when creating a bundle.
   bundledPackage ? null,
+  # additional packages to include in the store (e.g., compilers)
+  extraStorePackages ? [],
   ...
 }@inp:
 with lib;
@@ -82,7 +84,7 @@ let
   zstd = packStaticBin "${inp.zstd}/bin/zstd";
 
   # the default nix store contents to extract when first used
-  storeTar = maketar ([ cacert nix nixpkgsSrc ] ++ lib.optional (bundledPackage != null) bundledPackage);
+  storeTar = maketar ([ cacert nix nixpkgsSrc ] ++ lib.optional (bundledPackage != null) bundledPackage ++ extraStorePackages);
 
 
   # The runtime script which unpacks the necessary files to $HOME/.nix-portable
